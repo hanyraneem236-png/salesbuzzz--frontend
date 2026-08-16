@@ -1,0 +1,183 @@
+<div class="products-page">
+
+  <header>
+    <h1>SalesBuzz</h1>
+    <p>Products</p>
+  </header>
+
+  <main>
+
+   
+    <section class="form-section">
+
+      <h2>Add Product</h2>
+
+      <div class="form-row">
+
+        <input
+          type="text"
+          placeholder="Product name"
+          [(ngModel)]="newProduct.name"
+        />
+
+        <input
+          type="number"
+          placeholder="Price"
+          [(ngModel)]="newProduct.price"
+        />
+
+        <input
+          type="number"
+          placeholder="Stock quantity"
+          [(ngModel)]="newProduct.stockQuantity"
+        />
+
+        <button (click)="createProduct()">
+          Add Product
+        </button>
+
+      </div>
+
+    </section>
+
+
+    
+    <section class="products-section">
+
+      <h2>Products</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (product of products; track product.id) {
+
+            <tr>
+
+              <td>
+                {{ product.id }}
+              </td>
+
+              <td>
+                {{ product.name }}
+              </td>
+
+              <td>
+                {{ product.price }}
+              </td>
+
+              <td>
+                {{ product.stockQuantity }}
+              </td>
+
+              <td>
+
+                <button
+                  (click)="startEdit(product)">
+                  Edit
+                </button>
+
+                <button
+                  (click)="patchProduct(product)">
+                  Patch
+                </button>
+
+                <button
+                  (click)="deleteProduct(product)">
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+
+   
+    @if (editingProduct) {
+
+      <section class="form-section">
+
+        <h2>Edit Product</h2>
+
+        <div class="form-row">
+
+          <input
+            type="text"
+            [(ngModel)]="editingProduct.name"
+          />
+
+          <input
+            type="number"
+            [(ngModel)]="editingProduct.price"
+          />
+
+          <input
+            type="number"
+            [(ngModel)]="editingProduct.stockQuantity"
+          />
+
+          <button
+            (click)="updateProduct()">
+            Save Changes
+          </button>
+
+          <button
+            (click)="editingProduct = null">
+            Cancel
+          </button>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    
+    <section class="form-section">
+
+      <h2>Patch Product</h2>
+
+      <p>
+        Enter only the field you want to change.
+        Leave the other field empty.
+      </p>
+
+      <div class="form-row">
+
+        <input
+          type="number"
+          placeholder="New price (optional)"
+          [(ngModel)]="patchProductData.price"
+        />
+
+        <input
+          type="number"
+          placeholder="New stock (optional)"
+          [(ngModel)]="patchProductData.stockQuantity"
+        />
+
+      </div>
+
+    </section>
+  </main>
+
+</div>
